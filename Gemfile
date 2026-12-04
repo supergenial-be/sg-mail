@@ -36,7 +36,11 @@ gem "kamal", require: false
 gem "thruster", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 2.2"
+# Depuis image_processing 2.0, ruby-vips et mini_magick ne viennent plus avec lui :
+# on les liste, sans les charger au démarrage (Active Storage et CarrierWave les chargent).
+gem "ruby-vips", require: false
+gem "mini_magick", require: false
 
 # « Tout télécharger » : les pièces jointes d'un message en un .zip
 gem "rubyzip", "~> 3.0", require: "zip"
